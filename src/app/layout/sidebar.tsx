@@ -43,7 +43,7 @@ export function Sidebar({ onNavigate }: SidebarProps) {
       </nav>
 
       <p className="border-t border-sidebar-border px-6 py-4 text-xs text-muted-foreground">
-        Fase 0 · MVP de validação
+        Fase 1 · dados mockados
       </p>
     </div>
   )

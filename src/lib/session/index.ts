@@ -56,6 +56,14 @@ export function getCurrentUser(): Profile {
   return resolveProfile(useSessionStore.getState().currentUserId)
 }
 
+/**
+ * Define o usuário ativo fora de React. Na Fase 2 é por aqui que o callback do
+ * Supabase Auth publica a sessão recém-carregada.
+ */
+export function setCurrentUser(id: string): void {
+  useSessionStore.getState().setCurrentUserId(id)
+}
+
 /** Perfil do usuário ativo. Nunca é nulo na Fase 1. */
 export function useCurrentUser(): Profile {
   const currentUserId = useSessionStore((state) => state.currentUserId)

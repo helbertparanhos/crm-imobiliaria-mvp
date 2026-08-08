@@ -37,7 +37,9 @@ function makeEndLabel(text: string, lastIndex: number, offsetY: number) {
 
     return (
       <text
-        x={px + 8}
+        // Longe o bastante da direita para não bater no último tick do eixo X,
+        // que fica centrado sob este mesmo ponto.
+        x={px + 18}
         y={py + offsetY}
         dy={4}
         fontSize={11}
@@ -59,6 +61,14 @@ export function EvolucaoChart({ data }: EvolucaoChartProps) {
   const lastIndex = data.length - 1
   const isEmpty = data.every((datum) => datum.criados === 0 && datum.ganhos === 0)
 
+  // Quando as duas séries terminam no mesmo patamar, os rótulos se sobreporiam:
+  // nesse caso empilha os dois ACIMA do ponto, o que também evita encostar no
+  // eixo quando o valor final é zero.
+  const last = data[lastIndex]
+  const overlapping = last !== undefined && Math.abs(last.criados - last.ganhos) <= 0.5
+  const criadosOffset = overlapping ? -20 : 0
+  const ganhosOffset = overlapping ? -6 : 0
+
   return (
     <Card>
       <CardHeader>
@@ -72,7 +82,7 @@ export function EvolucaoChart({ data }: EvolucaoChartProps) {
           </p>
         ) : (
           <ResponsiveContainer width="100%" height={260}>
-            <LineChart data={data} margin={{ top: 8, right: 64, bottom: 4, left: 0 }}>
+            <LineChart data={data} margin={{ top: 8, right: 84, bottom: 4, left: 0 }}>
               <CartesianGrid vertical={false} stroke="var(--viz-grid)" />
               <XAxis
                 dataKey="label"
@@ -108,7 +118,7 @@ export function EvolucaoChart({ data }: EvolucaoChartProps) {
                 strokeWidth={2}
                 dot={false}
                 activeDot={{ r: 4 }}
-                label={makeEndLabel('Criados', lastIndex, -10)}
+                label={makeEndLabel('Criados', lastIndex, criadosOffset)}
               />
               <Line
                 type="monotone"
@@ -118,7 +128,7 @@ export function EvolucaoChart({ data }: EvolucaoChartProps) {
                 strokeWidth={2}
                 dot={false}
                 activeDot={{ r: 4 }}
-                label={makeEndLabel('Ganhos', lastIndex, 10)}
+                label={makeEndLabel('Ganhos', lastIndex, ganhosOffset)}
               />
             </LineChart>
           </ResponsiveContainer>
