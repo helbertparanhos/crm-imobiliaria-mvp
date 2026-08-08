@@ -21,7 +21,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
-import { useCurrentUser } from '@/lib/session'
+import { useCurrentUser } from '@/lib/auth'
 
 import type { LeadFormData, NewLeadInput } from '../types'
 

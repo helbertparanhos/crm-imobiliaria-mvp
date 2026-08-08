@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient, useQuery } from '@tanstack/react-query'
 import { toast } from 'sonner'
 
-import { useCurrentUser } from '@/lib/session'
+import { useCurrentUser } from '@/lib/auth'
 import type { Role } from '@/types'
 
 import {

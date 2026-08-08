@@ -1,5 +1,5 @@
 import { canReassign, scopeToUser } from '@/lib/permissions'
-import { getCurrentUser } from '@/lib/session'
+import { getCurrentUser } from '@/lib/auth'
 import { clone, db, logActivity, nextId } from '@/mocks/db'
 import { simulateRead, simulateWrite } from '@/mocks/latency'
 import type { Lead } from '@/types'

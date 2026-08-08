@@ -9,7 +9,7 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { Skeleton } from '@/components/ui/skeleton'
-import { useCurrentUser } from '@/lib/session'
+import { useCurrentUser } from '@/lib/auth'
 
 import { EvolucaoChart } from './components/evolucao-chart'
 import { KpiGrid } from './components/kpi-grid'

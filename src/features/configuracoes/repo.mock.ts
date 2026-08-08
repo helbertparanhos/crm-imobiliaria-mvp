@@ -6,7 +6,7 @@ import {
   canManageStages,
   canManageUsers,
 } from '@/lib/permissions'
-import { getCurrentUser } from '@/lib/session'
+import { getCurrentUser } from '@/lib/auth'
 import { clone, db, nextId } from '@/mocks/db'
 import { simulateRead, simulateWrite } from '@/mocks/latency'
 import type { CustomFieldDef, PipelineStage, Profile, Role } from '@/types'

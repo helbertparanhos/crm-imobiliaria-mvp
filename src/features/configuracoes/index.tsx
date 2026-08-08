@@ -1,7 +1,7 @@
 import { PageHeader } from '@/components/shared/page-header'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { useCurrentUser } from '@/lib/session'
+import { useCurrentUser } from '@/lib/auth'
 
 import { CriticalTab } from './components/critical-tab'
 import { CustomFieldsTab } from './components/custom-fields-tab'

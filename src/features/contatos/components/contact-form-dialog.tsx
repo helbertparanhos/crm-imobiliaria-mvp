@@ -25,7 +25,7 @@ import { Separator } from '@/components/ui/separator'
 import { Switch } from '@/components/ui/switch'
 import { CONTACT_SOURCES } from '@/lib/constants'
 import { toDateInputValue } from '@/lib/format'
-import { useCurrentUser } from '@/lib/session'
+import { useCurrentUser } from '@/lib/auth'
 import type { Contact, CustomFieldDef, CustomFieldValue } from '@/types'
 
 import type { ContactInput, ContactsMeta } from '../types'

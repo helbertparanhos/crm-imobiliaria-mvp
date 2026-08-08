@@ -15,7 +15,7 @@ import {
 import { Skeleton } from '@/components/ui/skeleton'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { canEditRecord } from '@/lib/permissions'
-import { useCurrentUser } from '@/lib/session'
+import { useCurrentUser } from '@/lib/auth'
 
 import { TaskFormDialog } from './components/task-form-dialog'
 import { TaskList } from './components/task-list'

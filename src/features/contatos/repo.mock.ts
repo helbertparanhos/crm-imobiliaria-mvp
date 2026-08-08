@@ -1,7 +1,7 @@
 import { clone, db, logActivity, nextId } from '@/mocks/db'
 import { simulateRead, simulateWrite } from '@/mocks/latency'
 import { canReassign, scopeToUser } from '@/lib/permissions'
-import { getCurrentUser } from '@/lib/session'
+import { getCurrentUser } from '@/lib/auth'
 import type { Contact } from '@/types'
 
 import type {

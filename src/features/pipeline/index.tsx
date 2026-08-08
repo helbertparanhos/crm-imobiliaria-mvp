@@ -6,7 +6,7 @@ import { PageHeader } from '@/components/shared/page-header'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { canEditRecord } from '@/lib/permissions'
-import { useCurrentUser } from '@/lib/session'
+import { useCurrentUser } from '@/lib/auth'
 
 import { Board } from './components/board'
 import { LeadDetailDialog } from './components/lead-detail-dialog'

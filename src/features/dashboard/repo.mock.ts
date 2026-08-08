@@ -15,7 +15,7 @@ import {
 import { ptBR } from 'date-fns/locale'
 
 import { scopeToUser } from '@/lib/permissions'
-import { getCurrentUser } from '@/lib/session'
+import { getCurrentUser } from '@/lib/auth'
 import { clone, db } from '@/mocks/db'
 import { simulateRead } from '@/mocks/latency'
 

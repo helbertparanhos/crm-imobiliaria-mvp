@@ -24,7 +24,7 @@ import {
 import { Textarea } from '@/components/ui/textarea'
 import { TASK_PRIORITY_LABELS } from '@/lib/constants'
 import { fromDateInputValue, toDateInputValue } from '@/lib/format'
-import { useCurrentUser } from '@/lib/session'
+import { useCurrentUser } from '@/lib/auth'
 
 import type { TaskFormData, TaskInput, TaskRow } from '../types'
 

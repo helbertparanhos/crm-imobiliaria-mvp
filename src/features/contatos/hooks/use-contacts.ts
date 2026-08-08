@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 
-import { useCurrentUser } from '@/lib/session'
+import { useCurrentUser } from '@/lib/auth'
 
 import { getContactDetail, getContactsMeta, listContacts } from '../repo'
 import type { ContactFilters } from '../types'
