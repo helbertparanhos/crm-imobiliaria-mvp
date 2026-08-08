@@ -1,6 +1,8 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
-import { useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
+
+import { bootstrapAuth } from '@/lib/auth'
 
 type AppProvidersProps = {
   children: ReactNode
@@ -19,6 +21,11 @@ export function AppProviders({ children }: AppProvidersProps) {
         },
       }),
   )
+
+  // Restaura a sessão persistida antes que os guards decidam qualquer coisa.
+  useEffect(() => {
+    void bootstrapAuth()
+  }, [])
 
   return (
     <QueryClientProvider client={queryClient}>

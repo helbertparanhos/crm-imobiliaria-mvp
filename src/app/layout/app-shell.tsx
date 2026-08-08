@@ -7,7 +7,7 @@ import { Toaster } from '@/components/ui/sonner'
 import { formatLongDate } from '@/lib/format'
 
 import { Sidebar } from './sidebar'
-import { UserSwitcher } from './user-switcher'
+import { UserMenu } from './user-menu'
 
 export function AppShell() {
   const [navOpen, setNavOpen] = useState(false)
@@ -62,7 +62,7 @@ export function AppShell() {
           </p>
 
           <div className="ml-auto">
-            <UserSwitcher />
+            <UserMenu />
           </div>
         </header>
 

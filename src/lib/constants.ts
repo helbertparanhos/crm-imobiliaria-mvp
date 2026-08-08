@@ -2,8 +2,9 @@ import type { CustomFieldType, LeadStatus, Role, TaskPriority, TaskStatus } from
 
 export const APP_NAME = 'CRM Imobiliária'
 
-/** Caminhos das 5 telas do MVP (PRD §4). */
+/** Caminhos das 5 telas do MVP (PRD §4) + a tela pública de login. */
 export const ROUTES = {
+  login: '/login',
   dashboard: '/',
   contatos: '/contatos',
   pipeline: '/pipeline',
