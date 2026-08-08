@@ -44,6 +44,18 @@ function resolveProfile(id: string): Profile {
   return profile
 }
 
+/**
+ * Perfil ativo lido FORA de React — usado pelos `repo.mock.ts` para aplicar o
+ * escopo do papel.
+ *
+ * É o análogo do que a Fase 3 faz sozinha: o Supabase lê o `auth.uid()` do JWT
+ * e a RLS filtra no banco. Por isso as funções de `repo` não recebem o usuário
+ * como parâmetro — quem pergunta é sempre o usuário da sessão.
+ */
+export function getCurrentUser(): Profile {
+  return resolveProfile(useSessionStore.getState().currentUserId)
+}
+
 /** Perfil do usuário ativo. Nunca é nulo na Fase 1. */
 export function useCurrentUser(): Profile {
   const currentUserId = useSessionStore((state) => state.currentUserId)
