@@ -71,7 +71,8 @@ export function AppShell() {
         </main>
       </div>
 
-      <Toaster position="bottom-right" richColors />
+      {/* O app é claro por enquanto — não há alternador de tema (Fase 1). */}
+      <Toaster position="bottom-right" richColors theme="light" />
     </div>
   )
 }
