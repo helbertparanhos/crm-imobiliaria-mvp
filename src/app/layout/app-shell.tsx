@@ -3,9 +3,11 @@ import { useState } from 'react'
 import { Outlet } from 'react-router'
 
 import { Button } from '@/components/ui/button'
+import { Toaster } from '@/components/ui/sonner'
 import { formatLongDate } from '@/lib/format'
 
 import { Sidebar } from './sidebar'
+import { UserSwitcher } from './user-switcher'
 
 export function AppShell() {
   const [navOpen, setNavOpen] = useState(false)
@@ -54,15 +56,22 @@ export function AppShell() {
           >
             <Menu aria-hidden="true" />
           </Button>
-          <p className="text-sm text-muted-foreground first-letter:uppercase">
+
+          <p className="hidden text-sm text-muted-foreground first-letter:uppercase sm:block">
             {formatLongDate(new Date())}
           </p>
+
+          <div className="ml-auto">
+            <UserSwitcher />
+          </div>
         </header>
 
         <main className="flex-1 p-4 lg:p-8">
           <Outlet />
         </main>
       </div>
+
+      <Toaster position="bottom-right" richColors />
     </div>
   )
 }

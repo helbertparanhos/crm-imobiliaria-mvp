@@ -26,8 +26,12 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true,
 
-    /* Alias @/* → src/* (paths resolve relativo a este tsconfig; baseUrl foi
-       deprecado no TS 6 e não é mais necessário) */
+    /* Alias @/* → src/*.
+       O TS 6 deprecou baseUrl e o compilador resolveria `paths` sem ele, mas o
+       CLI do shadcn/ui depende de baseUrl para saber onde gravar os componentes
+       (sem ele, escreve numa pasta literal "@/"). Mantido + silenciado. */
+    "ignoreDeprecations": "6.0",
+    "baseUrl": ".",
     "paths": {
       "@/*": ["./src/*"]
     }
