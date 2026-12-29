@@ -60,7 +60,7 @@ const PROFILES: Profile[] = [
     id: PROFILE_IDS.admin,
     organizationId: ORG_ID,
     name: 'Helbert Paranhos',
-    email: 'admin@strat.tec.br',
+    email: 'admin@exemplo.com.br',
     role: 'admin',
     active: true,
     createdAt: daysAgo(420),
